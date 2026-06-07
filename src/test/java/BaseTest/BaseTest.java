@@ -32,9 +32,10 @@ public class BaseTest {
         if (driver == null) {
             baseUrl = ConfigReader.getProperty("baseUrl");
 
+            // Normal mode - no debuggerAddress
             ChromeOptions options = new ChromeOptions();
-            options.setExperimentalOption("debuggerAddress", "127.0.0.1:9222");
             driver = new ChromeDriver(options);
+            driver.manage().window().maximize(); // Maximize window for regular execution
             wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         }
         homepage = new homePage(driver,wait);
@@ -69,6 +70,9 @@ public class BaseTest {
 
     @AfterClass
     public void tearDown() {
-        // We leave the browser open because we are using the debuggerAddress
+        if(driver != null) {
+            driver.quit();
+            driver = null;
+        }
     }
 }

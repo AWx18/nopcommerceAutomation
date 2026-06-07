@@ -1,27 +1,34 @@
-# NopCommerce QA Automation - Debugger Branch 🛑
+# NopCommerce QA Automation Task
 
-**Note:** This branch is specifically configured for rapid local development and debugging. It assumes an existing Chrome instance is open and listening on a debugging port.
-
+This repository contains a robust UI automation framework built for the `demo.nopcommerce.com` technical assessment.
+## Important Note:
+If running this suite with the cloudflare still working it will probably fails due to verification failure.
 ## 🛠️ Tech Stack
 * **Language:** Java 11+
 * **Framework:** Selenium WebDriver 4 & TestNG
 * **Build Tool:** Maven
+* **Design Pattern:** Page Object Model (POM)
 
-## ⚙️ How to Start the Debugger Mode
-Because this branch is made to skip the cloudflare verification so that standard browser initialization is neglected you must start Chrome via the command line before running the tests.
+## 📁 Project Structure
+The framework is strictly structured to separate test logic, page locators, and configuration data:
+* `src/test/java/BaseTest`: Contains WebDriver initialization, browser teardown, and shared pre-test conditions.
+* `src/test/java/Pages`: Contains all POM classes encapsulating UI locators and page-specific actions.
+* `src/test/java/Tests`: Contains 100% independent TestNG test cases organized by feature.
+* `src/test/java/Utils`: Contains the `ConfigReader` utility for reading externalized properties.
+* `src/test/java/Listeners`: Contains `TestListener` to capture screenshots on test failure.
+* `src/test/resources/config.properties`: Externalized configuration file storing base URLs and test data.
+* `testng.xml`: The suite runner that executes all tests in the requested sequence.
+## 🚀 Key Features
+* **Test Independence:** Tests utilize Just-In-Time (JIT) data creation (e.g., registering a fresh user directly within the setup steps of login/cart tests) to ensure zero inter-dependency and resilience against database resets.
+* **Explicit Waits:** Absolutely no `Thread.sleep()` is used. The framework strictly utilizes `WebDriverWait`.
+* **Screenshot on Failure:** A custom TestNG listener automatically captures and saves screenshots to the `/screenshots` directory if a test fails.
+## ⚙️ Prerequisites
+1. **Java Development Kit (JDK) 11** or higher.
+2. **Maven** installed and added to your system PATH.
+3. **Google Chrome** browser installed.
 
-1. Close all currently open Google Chrome windows.
-2. Open your terminal/command prompt and start Chrome with debugging enabled:
-    * **Windows:** `chrome.exe --remote-debugging-port=9222 --user-data-dir="C:\selenium\ChromeProfile"`
-    * **Mac:** `/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 --user-data-dir="~/ChromeProfile"`
-3. Keep that Chrome window open.
+## ▶️ How to Run
+To execute the entire suite from the command line, navigate to the project root directory and run:
+`mvn clean test`
 
-## ▶️ Running Tests
-Once the debug browser is running, you can rapidly run individual tests or the entire suite from your IDE:
-1. Open any test class (e.g., `TC_CART_01.java`) or `testng.xml`.
-2. Right-click and hit **Run**.
-3. The framework will instantly attach to your open Chrome window without booting a new instance.
-
-## 📁 Project Structure Highlights
-* `BaseTest.java` is configured to connect to `127.0.0.1:9222` and deliberately omits `driver.quit()` to keep the browser alive for the next run.
-* `src/test/java/Tests` contains fully independent TestNG test cases. Due to the JIT data creation strategy, you can run any test in complete isolation without running the full suite first.
+Alternatively, you can run the `testng.xml` file directly from your IDE.
