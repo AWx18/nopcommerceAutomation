@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="NopCommerce Test Suite" verbose="1">
+    <test name="Registration Tests" preserve-order="true">
+        <classes>
+            <class name="Tests.TC_REG_01" />
+            <class name="Tests.TC_REG_02" />
+        </classes>
+    </test>
+
+    <test name="Login Tests" preserve-order="true">
+        <classes>
+            <class name="Tests.TC_LOG_01" />
+            <class name="Tests.TC_LOG_02" />
+        </classes>
+    </test>
+
+    <test name="Cart Tests" preserve-order="true">
+        <classes>
+            <class name="Tests.TC_CART_01" />
+            <class name="Tests.TC_CART_02" />
+            <class name="Tests.TC_CART_03" />
+        </classes>
+    </test>
+</suite>
